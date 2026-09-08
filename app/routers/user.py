@@ -1,0 +1,27 @@
+from fastapi import APIRouter, Depends
+
+from app.database.connection import get_database
+from app.schemas.user import UserCreate, UserResponse
+
+router = APIRouter(
+    prefix="/users",
+    tags=["Users"]
+)
+
+@router.post("/", response_model=UserResponse)
+async def create_user(
+    user: UserCreate,
+    database=Depends(get_database)
+):
+    user_data = user.model_dump()
+
+    result = await database.users.insert_one(user_data)
+
+    created_user = await database.users.find_one(
+        {"_id": result.inserted_id}
+    )
+    return {
+        "id": str(created_user["_id"]),
+        "name": created_user["name"],
+        "email": created_user["email"]
+    }
