@@ -6,6 +6,10 @@ class Settings(BaseSettings):
     debug: bool = False
     mongodb_url: str = ""
     mongodb_database: str = "bankingapi"
+    
+    JWT_SECRET: str = ""
+    JWT_ALGORITHM: str ="HS256"
+    JWT_EXPIRE_MINUTES: int =30
 
     model_config = SettingsConfigDict(
         env_file=".env"
