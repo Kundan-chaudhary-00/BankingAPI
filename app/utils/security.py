@@ -27,7 +27,7 @@ def create_access_token(data: dict) -> str:
     to_encode = data.copy()
 
     expire = datetime.now(timezone.utc) + timedelta(
-        minutes=settings.JWT_EXPIRE_MINUTES
+        minutes=settings.jwt_expire_minutes
     )
     
     to_encode.update({
@@ -36,6 +36,6 @@ def create_access_token(data: dict) -> str:
     
     return jwt.encode(
         to_encode,
-        settings.JWT_SECRET,
-        algorithm=settings.JWT_ALGORITHM
+        settings.jwt_secret,
+        algorithm=settings.jwt_algorithm
     )
