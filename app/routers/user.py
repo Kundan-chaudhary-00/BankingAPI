@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 
 from app.database.connection import get_database
 from app.schemas.user import UserCreate, UserResponse
+from app.utils.security import hash_password
 
 router = APIRouter(
     prefix="/users",
@@ -14,6 +15,11 @@ async def create_user(
     database=Depends(get_database)
 ):
     user_data = user.model_dump()
+    
+    user_data["password"] = hash_password(
+        user_data["password"]
+    )
+    
 
     result = await database.users.insert_one(user_data)
 
