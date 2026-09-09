@@ -5,6 +5,7 @@ from app.database.connection import database
 
 from app.routers.user import router as user_router
 from app.routers.auth import router as auth_router
+from app.routers.account import router as account_router
 
 
 
@@ -14,6 +15,7 @@ app = FastAPI(
 )
 app.include_router(user_router)
 app.include_router(auth_router)
+app.include_router(account_router)
 
 @app.get("/")
 def home():
